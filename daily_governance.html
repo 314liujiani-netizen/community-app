@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>日常活动治理补充 - 社区公共空间治理平台</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        body {
+            background-color: #020617;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: #E2E8F0;
+            overflow: hidden;
+        }
+        .app-container {
+            position: relative;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            background: radial-gradient(circle at 0% 0%, rgba(15, 23, 42, 1) 0%, rgba(2, 6, 23, 1) 100%);
+        }
+        .app-container::-webkit-scrollbar {
+            display: none;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #F8FAFC 0%, #94A3B8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .spotlight {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(20, 184, 166, 0.15) 0%, rgba(20, 184, 166, 0) 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .btn-premium {
+            background: linear-gradient(135deg, rgba(45, 212, 191, 0.2) 0%, rgba(59, 130, 246, 0.1) 100%);
+            border: 1px solid rgba(45, 212, 191, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn-premium:active {
+            transform: scale(0.95);
+            background: rgba(45, 212, 191, 0.3);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-black">
+<!-- 模拟手机容器 -->
+<div class="app-container w-[375px] h-[812px] rounded-[48px] overflow-hidden border-[8px] border-slate-800 shadow-2xl relative">
+<!-- 背景装饰光晕 -->
+<div class="spotlight top-[-50px] left-[-50px]"></div>
+<div class="spotlight bottom-[200px] right-[-100px]" style="background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0) 70%);"></div>
+<!-- 顶部导航 -->
+<header class="absolute top-0 w-full z-50 px-6 pt-12 flex items-center justify-between">
+<a class="w-10 h-10 rounded-full glass-card flex items-center justify-center" href="community_governance_app.html">
+<iconify-icon class="text-white text-xl" icon="solar:alt-arrow-left-linear"></iconify-icon>
+</a>
+<div class="flex flex-col items-center">
+<span class="text-[10px] text-slate-500 uppercase tracking-[0.2em]">Maintenance</span>
+<span class="text-sm font-semibold">2026年3月24日</span>
+</div>
+<div class="w-10 h-10 rounded-full glass-card flex items-center justify-center">
+<iconify-icon class="text-white text-xl" icon="solar:settings-linear"></iconify-icon>
+</div>
+</header>
+<!-- 内容滚动区 -->
+<main class="h-full overflow-y-auto px-6 pt-28 pb-32">
+<!-- 1. 模块说明区 -->
+<section class="mb-8">
+<h1 class="text-2xl font-bold text-white mb-2">日常活动治理补充</h1>
+<h2 class="text-sm text-teal-400 font-medium mb-3">面向社区短期维护与公共服务优化的快速响应模块</h2>
+<div class="p-4 glass-card rounded-2xl border-l-2 border-l-teal-500">
+<p class="text-xs text-slate-400 leading-relaxed font-light">
+                        本模块致力于解决居民在公共空间使用中遇到的突发性、季节性及轻量化维护需求。通过AI算法匹配最优整治方案，实现24小时内方案生成，3天内快速响应落地。
+                    </p>
+</div>
+</section>
+<!-- 2. 日常治理场景展示区 -->
+<section class="mb-8">
+<div class="flex justify-between items-end mb-4 px-1">
+<h3 class="text-lg font-semibold">场景展示区</h3>
+<span class="text-[10px] text-slate-500 uppercase">Scenario Exhibition</span>
+</div>
+<div class="space-y-4">
+<!-- 卡片 1 -->
+<div class="glass-card rounded-[28px] overflow-hidden">
+<div class="h-32 relative">
+<img alt="临时休憩设施" class="w-full h-full object-cover opacity-80" src="https://modao.cc/agent-py/media/generated_images/2026-03-24/2d9b990fbf244b41983058f44d82f32f.jpg"/>
+<div class="absolute top-3 right-3 px-2 py-1 bg-teal-500/20 backdrop-blur-md rounded text-[10px] text-teal-400 border border-teal-500/30">
+                                快速响应
+                            </div>
+</div>
+<div class="p-4">
+<h4 class="text-base font-semibold text-white">临时休憩设施增设</h4>
+<p class="text-[11px] text-slate-400 mt-1">针对夏季高温时段，在中央广场增设可移动遮阳装置与喷雾降温点。</p>
+</div>
+</div>
+<!-- 卡片 2 -->
+<div class="glass-card rounded-[28px] overflow-hidden">
+<div class="h-32 relative">
+<img alt="照明优化" class="w-full h-full object-cover opacity-80" src="https://modao.cc/agent-py/media/generated_images/2026-03-24/96e5eb4f4e914f6eb80a13ef68677c7f.jpg"/>
+<div class="absolute top-3 right-3 px-2 py-1 bg-blue-500/20 backdrop-blur-md rounded text-[10px] text-blue-400 border border-blue-500/30">
+                                短周期
+                            </div>
+</div>
+<div class="p-4">
+<h4 class="text-base font-semibold text-white">照明与导视优化</h4>
+<p class="text-[11px] text-slate-400 mt-1">优化夜间慢跑道照明覆盖，增设社区夜间紧急求助触屏导引牌。</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. 快速治理建议模块 -->
+<section class="mb-8">
+<h3 class="text-lg font-semibold mb-4 px-1">智能快速建议</h3>
+<div class="glass-card rounded-3xl p-6 relative overflow-hidden group">
+<div class="relative z-10">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-xl bg-teal-500/10 flex items-center justify-center text-teal-400">
+<iconify-icon class="text-2xl" icon="solar:bolt-bold-duotone"></iconify-icon>
+</div>
+<div>
+<h4 class="text-white font-medium">轻量化提升建议</h4>
+<p class="text-[10px] text-slate-500 uppercase tracking-wider">AI RECOMMENDATIONS</p>
+</div>
+</div>
+<ul class="space-y-3">
+<li class="flex items-start gap-2">
+<iconify-icon class="text-teal-400 mt-0.5" icon="solar:check-circle-bold"></iconify-icon>
+<span class="text-xs text-slate-300">增设遮阳休憩点：建议在 7 号楼北侧增设模块化遮阳帆。</span>
+</li>
+<li class="flex items-start gap-2">
+<iconify-icon class="text-teal-400 mt-0.5" icon="solar:check-circle-bold"></iconify-icon>
+<span class="text-xs text-slate-300">优化临时座椅：补充 5 处可移动式发光家具，提升夜间氛围。</span>
+</li>
+</ul>
+</div>
+<!-- 背景装饰图标 -->
+<iconify-icon class="absolute right-[-20px] bottom-[-20px] text-9xl text-white/[0.03]" icon="solar:lightbulb-bolt-bold-duotone"></iconify-icon>
+</div>
+</section>
+<!-- 4. 居民参与入口区 -->
+<section class="mb-8">
+<div class="flex flex-col gap-3">
+<button class="btn-premium w-full py-4 rounded-2xl flex items-center justify-center gap-2 group">
+<iconify-icon class="text-teal-400 text-xl group-active:scale-90 transition-transform" icon="solar:pen-new-square-bold-duotone"></iconify-icon>
+<span class="text-sm font-bold text-white tracking-wide">提交日常需求</span>
+</button>
+<button class="btn-premium w-full py-4 rounded-2xl flex items-center justify-center gap-2 group">
+<iconify-icon class="text-blue-400 text-xl group-active:scale-90 transition-transform" icon="solar:magnifer-zoom-in-bold-duotone"></iconify-icon>
+<span class="text-sm font-bold text-white tracking-wide">查看短期治理进展</span>
+</button>
+<div class="mt-2 glass-card rounded-2xl p-4 flex justify-between items-center">
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500">实时状态汇总</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-xs text-slate-300">本周新增 <span class="text-teal-400 font-bold">3</span> 项</span>
+<span class="w-1 h-1 rounded-full bg-slate-700"></span>
+<span class="text-xs text-slate-300">正在处理 <span class="text-blue-400 font-bold">2</span> 项</span>
+</div>
+</div>
+<iconify-icon class="text-2xl text-slate-600" icon="solar:chart-2-bold-duotone"></iconify-icon>
+</div>
+</div>
+</section>
+</main>
+<!-- 底部全局导航栏 (保持一致性) -->
+<nav class="absolute bottom-0 w-full h-20 bg-slate-950/80 backdrop-blur-xl border-t border-slate-800 flex items-center justify-around px-6 pb-2">
+<a class="flex flex-col items-center gap-1 text-slate-500" href="community_governance_app.html">
+<iconify-icon class="text-2xl" icon="solar:home-smile-bold-duotone"></iconify-icon>
+<span class="text-[10px] font-medium uppercase tracking-tighter">探索</span>
+</a>
+<div class="flex flex-col items-center gap-1 text-teal-400">
+<iconify-icon class="text-2xl" icon="solar:widget-3-bold-duotone"></iconify-icon>
+<span class="text-[10px] font-medium uppercase tracking-tighter">日常</span>
+</div>
+<!-- 中间核心操作按钮 -->
+<div class="mt-[-40px] flex flex-col items-center">
+<div class="w-14 h-14 bg-gradient-to-br from-teal-400 to-blue-600 rounded-2xl rotate-45 flex items-center justify-center shadow-[0_0_20px_rgba(20,184,166,0.4)] active:scale-95 transition-transform">
+<iconify-icon class="text-white text-3xl -rotate-45" icon="solar:add-circle-bold"></iconify-icon>
+</div>
+</div>
+<div class="flex flex-col items-center gap-1 text-slate-500">
+<iconify-icon class="text-2xl" icon="solar:dialog-bold-duotone"></iconify-icon>
+<span class="text-[10px] font-medium uppercase tracking-tighter">社区</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-slate-500">
+<iconify-icon class="text-2xl" icon="solar:user-circle-bold-duotone"></iconify-icon>
+<span class="text-[10px] font-medium uppercase tracking-tighter">我的</span>
+</div>
+</nav>
+<!-- 装饰栏 -->
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-slate-800 rounded-full"></div>
+</div>
+</body>
+</html>

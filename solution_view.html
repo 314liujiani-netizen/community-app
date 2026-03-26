@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>方案查看 - 社区公共空间治理平台</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        body {
+            background-color: #020617;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: #E2E8F0;
+            overflow: hidden;
+        }
+        .app-container {
+            position: relative;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            background: radial-gradient(circle at 100% 0%, rgba(15, 23, 42, 1) 0%, rgba(2, 6, 23, 1) 100%);
+        }
+        .app-container::-webkit-scrollbar {
+            display: none;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(20, 184, 166, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #F8FAFC 0%, #94A3B8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .spotlight {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, rgba(59, 130, 246, 0) 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .sticky-bottom {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .tag-active {
+            background: linear-gradient(90deg, #14b8a6, #3b82f6);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-black">
+<div class="app-container w-[375px] h-[812px] rounded-[48px] overflow-hidden border-[8px] border-slate-800 shadow-2xl relative">
+<div class="spotlight -top-20 -right-20"></div>
+<!-- 顶部导航 -->
+<header class="absolute top-0 w-full z-50 px-6 pt-12 flex justify-between items-center bg-gradient-to-b from-slate-950/80 to-transparent">
+<a class="w-10 h-10 rounded-full glass-card flex items-center justify-center border-white/10" href="community_governance_app.html">
+<iconify-icon class="text-white text-xl" icon="solar:alt-arrow-left-linear"></iconify-icon>
+</a>
+<h2 class="text-sm font-medium text-white/90">治理方案详情</h2>
+<div class="w-10 h-10 rounded-full glass-card flex items-center justify-center border-white/10">
+<iconify-icon class="text-white text-xl" icon="solar:share-circle-bold-duotone"></iconify-icon>
+</div>
+</header>
+<main class="h-full overflow-y-auto pb-32">
+<!-- 议题概览区 -->
+<section class="pt-28 px-6 pb-6">
+<div class="flex items-center gap-2 mb-3">
+<span class="px-2 py-0.5 bg-teal-500/20 text-teal-400 text-[10px] rounded border border-teal-500/30">征集中</span>
+<span class="text-[10px] text-slate-500 font-medium tracking-wider">ID: 20260324-001</span>
+</div>
+<h1 class="text-2xl font-bold text-white mb-2 leading-tight">老旧社区楼间空地<br/>AI 协同微更新改造</h1>
+<div class="flex items-center gap-4 mt-4 py-3 border-y border-slate-800/50">
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 uppercase tracking-tighter">参与人数</span>
+<span class="text-sm font-semibold text-teal-400">1,280 人</span>
+</div>
+<div class="w-[1px] h-6 bg-slate-800"></div>
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 uppercase tracking-tighter">截止倒计时</span>
+<span class="text-sm font-semibold text-amber-400">3天 12:45</span>
+</div>
+<div class="w-[1px] h-6 bg-slate-800"></div>
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 uppercase tracking-tighter">热度</span>
+<iconify-icon class="text-rose-500" icon="solar:fire-bold"></iconify-icon>
+</div>
+</div>
+</section>
+<!-- 方案展示区 -->
+<section class="px-6 space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold text-white/90">可选治理方案 (3)</h3>
+<div class="flex gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-teal-500"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-slate-700"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-slate-700"></div>
+</div>
+</div>
+<!-- 方案 A -->
+<div class="glass-card rounded-[32px] overflow-hidden">
+<div class="relative h-48">
+<img alt="方案A预览" class="w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-03-24/30b9803a67be47db959ea24d2ca78667.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+<div class="absolute top-4 right-4 bg-teal-500/90 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-lg">方案 A</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="text-base font-bold text-white">智慧生态绿岛方案</h4>
+<p class="text-[11px] text-slate-400 mt-1">发起人：社区绿委办 &amp; 同济大学设计院</p>
+</div>
+<span class="text-sm font-bold text-orange-400">￥4.5w <span class="text-[10px] font-normal opacity-60">估算</span></span>
+</div>
+<ul class="grid grid-cols-2 gap-3 mb-4">
+<li class="flex items-center gap-2 text-[11px] text-slate-300">
+<iconify-icon class="text-teal-400" icon="solar:leaf-bold-duotone"></iconify-icon>
+                                增加智能雨水花园
+                            </li>
+<li class="flex items-center gap-2 text-[11px] text-slate-300">
+<iconify-icon class="text-teal-400" icon="solar:battery-charge-bold-duotone"></iconify-icon>
+                                太阳能智能座椅
+                            </li>
+<li class="flex items-center gap-2 text-[11px] text-slate-300">
+<iconify-icon class="text-teal-400" icon="solar:square-academic-cap-bold-duotone"></iconify-icon>
+                                自然教育科普径
+                            </li>
+<li class="flex items-center gap-2 text-[11px] text-slate-300">
+<iconify-icon class="text-teal-400" icon="solar:point-on-map-bold-duotone"></iconify-icon>
+                                软质运动地垫
+                            </li>
+</ul>
+<div class="flex gap-3">
+<button class="flex-1 py-3 border border-slate-700 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 transition-colors">查看施工详图</button>
+<a class="flex-1 py-3 bg-teal-500/10 border border-teal-500/30 rounded-xl text-xs font-semibold text-teal-400 text-center hover:bg-teal-500/20 transition-all flex items-center justify-center gap-1" href="immersive_preview.html">
+<iconify-icon icon="solar:panorama-bold-duotone"></iconify-icon>
+                                3D全景预览
+                            </a>
+</div>
+</div>
+</div>
+<!-- 方案 B -->
+<div class="glass-card rounded-[32px] overflow-hidden opacity-90 grayscale-[0.3] hover:grayscale-0">
+<div class="relative h-48">
+<img alt="方案B预览" class="w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-03-24/60a9f87428f54714bf34484557922d9b.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+<div class="absolute top-4 right-4 bg-blue-500/90 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-lg">方案 B</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="text-base font-bold text-white">全龄友好运动场方案</h4>
+<p class="text-[11px] text-slate-400 mt-1">发起人：居民自治工作组</p>
+</div>
+<span class="text-sm font-bold text-orange-400">￥6.2w <span class="text-[10px] font-normal opacity-60">估算</span></span>
+</div>
+<ul class="grid grid-cols-2 gap-3 mb-4">
+<li class="flex items-center gap-2 text-[11px] text-slate-300">
+<iconify-icon class="text-blue-400" icon="solar:wheelchair-bold-duotone"></iconify-icon>
+                                无障碍坡道全面覆盖
+                            </li>
+<li class="flex items-center gap-2 text-[11px] text-slate-300">
+<iconify-icon class="text-blue-400" icon="solar:soccer-ball-bold-duotone"></iconify-icon>
+                                围网式迷你泵道
+                            </li>
+<li class="flex items-center gap-2 text-[11px] text-slate-300">
+<iconify-icon class="text-blue-400" icon="solar:mask-viking-bold-duotone"></iconify-icon>
+                                适儿化游乐器械
+                            </li>
+</ul>
+<div class="flex gap-3">
+<button class="flex-1 py-3 border border-slate-700 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 transition-colors">查看施工详图</button>
+<a class="flex-1 py-3 bg-blue-500/10 border border-blue-500/30 rounded-xl text-xs font-semibold text-blue-400 text-center hover:bg-blue-500/20 transition-all flex items-center justify-center gap-1" href="immersive_preview.html">
+<iconify-icon icon="solar:panorama-bold-duotone"></iconify-icon>
+                                3D全景预览
+                            </a>
+</div>
+</div>
+</div>
+<!-- 方案 C -->
+<div class="glass-card rounded-[32px] overflow-hidden opacity-90 grayscale-[0.3] hover:grayscale-0">
+<div class="relative h-48">
+<img alt="方案C预览" class="w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-03-24/2987178044714909a349c23ea3194be4.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+<div class="absolute top-4 right-4 bg-purple-500/90 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-lg">方案 C</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="text-base font-bold text-white">智慧停车与充电补能</h4>
+<p class="text-[11px] text-slate-400 mt-1">发起人：物业管理委员会</p>
+</div>
+<span class="text-sm font-bold text-orange-400">￥3.8w <span class="text-[10px] font-normal opacity-60">估算</span></span>
+</div>
+<ul class="grid grid-cols-2 gap-3 mb-4">
+<li class="flex items-center gap-2 text-[11px] text-slate-300">
+<iconify-icon class="text-purple-400" icon="solar:ev-station-bold-duotone"></iconify-icon>
+                                智能充电桩配建
+                            </li>
+<li class="flex items-center gap-2 text-[11px] text-slate-300">
+<iconify-icon class="text-purple-400" icon="solar:scanner-bold-duotone"></iconify-icon>
+                                车位实时监测传感器
+                            </li>
+</ul>
+<div class="flex gap-3">
+<button class="flex-1 py-3 border border-slate-700 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800 transition-colors">查看施工详图</button>
+<a class="flex-1 py-3 bg-purple-500/10 border border-purple-500/30 rounded-xl text-xs font-semibold text-purple-400 text-center hover:bg-purple-500/20 transition-all flex items-center justify-center gap-1" href="immersive_preview.html">
+<iconify-icon icon="solar:panorama-bold-duotone"></iconify-icon>
+                                3D全景预览
+                            </a>
+</div>
+</div>
+</div>
+</section>
+<!-- 底部占位 -->
+<div class="h-10"></div>
+</main>
+<!-- 吸底操作栏 -->
+<div class="absolute bottom-0 w-full px-6 py-6 pb-10 sticky-bottom flex items-center justify-between gap-4">
+<button class="w-14 h-14 rounded-2xl glass-card flex items-center justify-center border-white/20 active:scale-90 transition-transform">
+<iconify-icon class="text-2xl text-white" icon="solar:star-bold-duotone"></iconify-icon>
+</button>
+<a class="flex-1 h-14 tag-active rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-teal-500/20 active:scale-[0.98] transition-all" href="voting_page.html">
+<span class="text-white font-bold tracking-widest text-sm">去参与方案投票</span>
+<iconify-icon class="text-xl text-white" icon="solar:square-share-line-bold-duotone"></iconify-icon>
+</a>
+</div>
+<!-- 返回主页快捷点 -->
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-slate-800 rounded-full"></div>
+</div>
+</body>
+</html>

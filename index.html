@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>社区公共空间治理服务平台 - 居民端</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        body {
+            background-color: #020617;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: #E2E8F0;
+            overflow: hidden;
+        }
+        .app-container {
+            position: relative;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            background: radial-gradient(circle at 0% 0%, rgba(15, 23, 42, 1) 0%, rgba(2, 6, 23, 1) 100%);
+        }
+        .app-container::-webkit-scrollbar {
+            display: none;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #F8FAFC 0%, #94A3B8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .spotlight {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(20, 184, 166, 0.15) 0%, rgba(20, 184, 166, 0) 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .status-dot {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-black">
+<!-- 模拟手机容器 -->
+<div class="app-container w-[375px] h-[812px] rounded-[48px] overflow-hidden border-[8px] border-slate-800 shadow-2xl relative">
+<!-- 背景装饰光晕 -->
+<div class="spotlight top-[-50px] left-[-50px]"></div>
+<div class="spotlight bottom-[100px] right-[-100px]" style="background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0) 70%);"></div>
+<!-- 1. 顶部状态栏与位置 -->
+<header class="absolute top-0 w-full z-50 px-8 pt-10 flex justify-between items-center bg-gradient-to-b from-slate-900/60 to-transparent">
+<div class="flex items-center gap-2">
+<iconify-icon class="text-teal-400 text-xl" icon="solar:map-point-wave-bold-duotone"></iconify-icon>
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-400 leading-none">当前社区</span>
+<span class="text-sm font-medium">锦绣花园 · A区</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<iconify-icon class="text-slate-300 text-2xl" icon="solar:bell-bing-bold-duotone"></iconify-icon>
+<span class="absolute top-0 right-0 w-2 h-2 bg-rose-500 rounded-full border-2 border-slate-900"></span>
+</div>
+<img alt="User Avatar" class="w-8 h-8 rounded-full border border-slate-700" src="https://modao.cc/agent-py/media/generated_images/2026-03-24/c8ea6edd122e44a58bc908638d7c82f2.jpg"/>
+</div>
+</header>
+<!-- 内容滚动区 -->
+<main class="h-full overflow-y-auto pt-0 pb-24">
+<!-- 2. Hero 视觉主展示区 -->
+<section class="h-[280px] relative flex flex-col justify-end px-8 pb-10 overflow-hidden">
+<img alt="Architectural space vision" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-03-24/d88f7e6591fb4896b49c8cc5c8415d51.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent"></div>
+<div class="relative z-10">
+<span class="inline-block px-2 py-1 bg-teal-500/20 border border-teal-500/30 rounded text-[10px] text-teal-400 mb-3 tracking-widest uppercase">Community Space Governance</span>
+<h1 class="text-3xl font-bold tracking-tight text-white mb-1">社区公共空间<br/>治理服务平台</h1>
+<p class="text-sm text-slate-400 font-light flex items-center gap-2">
+<iconify-icon icon="solar:cpu-bolt-bold-duotone"></iconify-icon>
+                        AI 环艺可视化协商居民端
+                    </p>
+</div>
+</section>
+<!-- 日期条 (2026年3月24日) -->
+<div class="px-8 mt-4 flex justify-between items-end">
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 uppercase tracking-tighter">Tuesday / Mar 2026</span>
+<span class="text-lg font-semibold text-slate-200">24日 · 正在进行的议题</span>
+</div>
+<iconify-icon class="text-slate-600 text-xl" icon="solar:calendar-minimalistic-bold-duotone"></iconify-icon>
+</div>
+<!-- 3. 中部核心功能入口区 -->
+<section class="px-6 mt-6 grid grid-cols-2 gap-4">
+<!-- 大横向卡片 -->
+<a class="glass-card col-span-2 rounded-3xl p-5 relative overflow-hidden group active:scale-[0.98] transition-all block" href="solution_view.html">
+<div class="relative z-10 flex flex-col h-full justify-between">
+<div>
+<h3 class="text-lg font-semibold text-white">查看治理方案</h3>
+<p class="text-xs text-slate-400 mt-1">2026新拟建方案库</p>
+</div>
+<div class="mt-4 flex items-center gap-2 text-teal-400 text-xs font-medium">
+<span>立即探索</span>
+<iconify-icon icon="solar:arrow-right-up-bold"></iconify-icon>
+</div>
+</div>
+<iconify-icon class="absolute right-[-10px] bottom-[-10px] text-8xl text-white/5" icon="solar:buildings-bold-duotone"></iconify-icon>
+<div class="absolute top-4 right-4 w-12 h-12 rounded-full bg-teal-500/10 flex items-center justify-center">
+<iconify-icon class="text-teal-400 text-2xl" icon="solar:layers-minimalistic-bold-duotone"></iconify-icon>
+</div>
+</a>
+<!-- 纵向卡片 1 -->
+<a class="glass-card rounded-3xl p-5 flex flex-col justify-between aspect-[4/5] active:scale-[0.98] transition-all" href="immersive_preview.html">
+<div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center mb-4">
+<iconify-icon class="text-blue-400 text-2xl" icon="solar:videocamera-record-bold-duotone"></iconify-icon>
+</div>
+<div>
+<h3 class="text-base font-medium text-white">沉浸式查看</h3>
+<p class="text-[11px] text-slate-500 mt-1 leading-tight">通过 AR/VR 体验环境改造实景</p>
+</div>
+</a>
+<!-- 纵向卡片 2 -->
+<a class="glass-card rounded-3xl p-5 flex flex-col justify-between aspect-[4/5] border-teal-500/20 active:scale-[0.98] transition-all block" href="voting_page.html">
+<div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center mb-4">
+<iconify-icon class="text-purple-400 text-2xl" icon="solar:plain-bold-duotone"></iconify-icon>
+</div>
+<div>
+<h3 class="text-base font-medium text-white">参与居民投票</h3>
+<p class="text-[11px] text-slate-500 mt-1 leading-tight">行使权表决方案，共建美好家园</p>
+</div>
+</a>
+</section>
+<!-- 4. 下半部分当前推荐议题模块 -->
+<section class="px-6 mt-8">
+<div class="flex justify-between items-center mb-4 px-2">
+<h2 class="text-lg font-semibold tracking-tight">重点关注议题</h2>
+<span class="text-xs text-slate-500">更多 (12)</span>
+</div>
+<div class="glass-card rounded-[32px] overflow-hidden group">
+<div class="relative h-44">
+<img alt="Renovation Project" class="w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-03-24/acb45c4c432a4736b334124c2a441342.jpg"/>
+<div class="absolute top-4 left-4 px-3 py-1 bg-black/60 backdrop-blur-md rounded-full flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-teal-400 status-dot"></span>
+<span class="text-[10px] font-medium text-slate-200 uppercase tracking-widest">方案查看中</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-white">老旧社区楼间空地改造</h3>
+<div class="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded text-[10px] text-slate-400">
+<iconify-icon icon="solar:users-group-two-rounded-bold-duotone"></iconify-icon>
+                                84% 参与
+                            </div>
+</div>
+<p class="text-sm text-slate-400 line-clamp-2 font-light leading-relaxed mb-6">
+                            针对 12、13 号楼之间长期荒废的空地进行适儿化、适老化微更新设计，拟增加智能健身步道与雨水花园景观。
+                        </p>
+<!-- 简易进度指示 -->
+<div class="flex items-center gap-4 mb-6">
+<div class="flex-1 h-[2px] bg-slate-800 relative">
+<div class="absolute inset-y-0 left-0 w-2/3 bg-teal-500 shadow-[0_0_8px_rgba(20,184,166,0.6)]"></div>
+</div>
+<span class="text-[10px] text-slate-500 whitespace-nowrap">协商阶段 2/3</span>
+</div>
+<a class="w-full py-4 bg-white text-slate-950 rounded-2xl font-bold text-sm tracking-wide flex items-center justify-center gap-2 hover:bg-teal-400 transition-colors" href="voting_page.html">
+                            立即参与投票
+                            <iconify-icon class="text-lg" icon="solar:round-alt-arrow-right-bold"></iconify-icon>
+</a>
+</div>
+</div>
+</section>
+<!-- 5. 补充区域：意见征集入口 -->
+<section class="px-6 mt-10">
+<div class="glass-card rounded-3xl p-6 border-l-4 border-teal-500 relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 bg-teal-500/10 text-teal-400 text-[10px] rounded border border-teal-500/20">正在征集中</span>
+<span class="text-[10px] text-slate-500 uppercase tracking-widest">Feedback</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-2">您的想法很重要！</h3>
+<p class="text-xs text-slate-400 leading-relaxed mb-6 font-light">在方案正式生成前，我们需要听取您的真实需求，共同定义社区空间细节。</p>
+<a class="inline-flex items-center gap-3 px-6 py-3 bg-teal-500/20 border border-teal-500/30 rounded-xl text-teal-400 text-sm font-bold active:scale-95 transition-transform" href="feedback_collection.html">
+<span>去提建议</span>
+<iconify-icon icon="solar:pen-new-square-bold-duotone"></iconify-icon>
+</a>
+</div>
+<iconify-icon class="absolute right-[-20px] bottom-[-20px] text-[160px] text-teal-500/5 rotate-12" icon="solar:chat-square-call-bold-duotone"></iconify-icon>
+</div>
+</section>
+<!-- 6. 补充区域：社区治理动态 -->
+<section class="px-8 mt-10 flex flex-col">
+<h2 class="text-lg font-semibold mb-4 text-slate-200">社区动态</h2>
+<div class="space-y-6">
+<div class="flex gap-4 items-start">
+<div class="w-12 h-12 rounded-2xl glass-card flex-shrink-0 flex items-center justify-center">
+<iconify-icon class="text-teal-400 text-xl" icon="solar:gallery-check-bold-duotone"></iconify-icon>
+</div>
+<div class="flex-1 border-b border-slate-800/50 pb-4">
+<h4 class="text-sm font-medium text-slate-200 uppercase tracking-wide">公共绿化带补种计划已完成</h4>
+<p class="text-[10px] text-slate-500 mt-1">昨日 16:20 · 治理委员会</p>
+</div>
+</div>
+<div class="flex gap-4 items-start">
+<div class="w-12 h-12 rounded-2xl glass-card flex-shrink-0 flex items-center justify-center">
+<iconify-icon class="text-blue-400 text-xl" icon="solar:chat-round-dots-bold-duotone"></iconify-icon>
+</div>
+<div class="flex-1 pb-4">
+<h4 class="text-sm font-medium text-slate-200 uppercase tracking-wide">关于垃圾分类站房选址意见征集</h4>
+<p class="text-[10px] text-slate-500 mt-1">3月22日 · 环委会</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 7. 底部全局导航栏 -->
+<nav class="absolute bottom-0 w-full h-24 bg-slate-950/80 backdrop-blur-xl border-t border-slate-800 flex items-center justify-around px-6 pb-6">
+<div class="flex flex-col items-center gap-1 text-teal-400">
+<iconify-icon class="text-2xl" icon="solar:home-smile-bold-duotone"></iconify-icon>
+<span class="text-[10px] font-medium uppercase tracking-tighter">探索</span>
+</div>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="daily_governance.html">
+<iconify-icon class="text-2xl" icon="solar:widget-3-bold-duotone"></iconify-icon>
+<span class="text-[10px] font-medium uppercase tracking-tighter">日常</span>
+</a>
+<!-- 中间核心操作按钮 -->
+<div class="mt-[-40px] flex flex-col items-center">
+<div class="w-14 h-14 bg-gradient-to-br from-teal-400 to-blue-600 rounded-2xl rotate-45 flex items-center justify-center shadow-[0_0_20px_rgba(20,184,166,0.4)] active:scale-95 transition-transform">
+<iconify-icon class="text-white text-3xl -rotate-45" icon="solar:add-circle-bold"></iconify-icon>
+</div>
+</div>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="feedback_collection.html">
+<iconify-icon class="text-2xl" icon="solar:dialog-bold-duotone"></iconify-icon>
+<span class="text-[10px] font-medium uppercase tracking-tighter">社区</span>
+</a>
+<div class="flex flex-col items-center gap-1 text-slate-500">
+<iconify-icon class="text-2xl" icon="solar:user-circle-bold-duotone"></iconify-icon>
+<span class="text-[10px] font-medium uppercase tracking-tighter">我的</span>
+</div>
+</nav>
+<!-- 装饰栏 -->
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-slate-800 rounded-full"></div>
+</div>
+</body>
+</html>

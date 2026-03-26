@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>方案投票 - 社区公共空间治理服务平台</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        body {
+            background-color: #020617;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: #E2E8F0;
+            overflow: hidden;
+        }
+        .app-container {
+            position: relative;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            background: radial-gradient(circle at 0% 0%, rgba(15, 23, 42, 1) 0%, rgba(2, 6, 23, 1) 100%);
+        }
+        .app-container::-webkit-scrollbar {
+            display: none;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-card.selected {
+            border-color: rgba(45, 212, 191, 0.6);
+            background: rgba(45, 212, 191, 0.1);
+            box-shadow: 0 0 20px rgba(45, 212, 191, 0.2);
+            transform: translateY(-2px);
+        }
+        .option-card.selected .check-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .spotlight {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(20, 184, 166, 0.15) 0%, rgba(20, 184, 166, 0) 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .status-badge {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+        .success-overlay {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-black">
+<div class="app-container w-[375px] h-[812px] rounded-[48px] overflow-hidden border-[8px] border-slate-800 shadow-2xl relative">
+<div class="spotlight top-[-50px] right-[-50px]"></div>
+<div class="spotlight bottom-[-50px] left-[-50px]" style="background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0) 70%);"></div>
+<!-- 顶部操作栏 -->
+<header class="absolute top-0 w-full z-50 px-6 pt-12 flex justify-between items-center bg-gradient-to-b from-slate-900/60 to-transparent">
+<a class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-white" href="community_governance_app.html">
+<iconify-icon class="text-xl" icon="solar:alt-arrow-left-bold-duotone"></iconify-icon>
+</a>
+<span class="text-sm font-medium">参与投票</span>
+<div class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-white">
+<iconify-icon class="text-xl" icon="solar:share-bold-duotone"></iconify-icon>
+</div>
+</header>
+<!-- 主内容区 -->
+<main class="h-full overflow-y-auto pt-28 pb-32 px-6">
+<!-- 议题标题与状态 -->
+<section class="mb-8">
+<div class="flex items-center gap-2 mb-3">
+<span class="status-badge px-2 py-0.5 bg-teal-500/20 border border-teal-500/30 rounded text-[10px] text-teal-400 font-medium tracking-wider uppercase">居民投票中</span>
+<span class="text-[10px] text-slate-500 uppercase tracking-widest">截止日期: 2026-03-31</span>
+</div>
+<h1 class="text-2xl font-bold text-white mb-3">老旧社区楼间空地改造</h1>
+<p class="text-sm text-slate-400 font-light leading-relaxed">
+                    针对 12、13 号楼之间长期荒废的空地进行适儿化、适老化微更新。请根据您的日常需求，在以下三个优化方案中选择您最满意的一项。
+                </p>
+</section>
+<!-- 方案选择区 -->
+<section class="space-y-4 mb-8">
+<h2 class="text-base font-semibold text-slate-300 ml-1">请选择方案</h2>
+<!-- 方案 A -->
+<div class="option-card glass-card rounded-2xl overflow-hidden cursor-pointer relative group" onclick="selectOption(this)">
+<div class="flex">
+<div class="w-32 h-32 flex-shrink-0">
+<img class="w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-03-24/d1746f33cf234c898c17bada9cb3f73c.jpg"/>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-base font-bold text-white mb-1">方案 A: 绿色呼吸</h3>
+<iconify-icon class="check-icon text-teal-400 text-xl opacity-0 transition-all duration-300 scale-50" icon="solar:check-circle-bold"></iconify-icon>
+</div>
+<p class="text-[11px] text-slate-500 line-clamp-2">强调景观绿化与生态平衡，增加雨水花园与原生植物。</p>
+</div>
+<div class="flex gap-1">
+<span class="px-1.5 py-0.5 bg-slate-800 text-[9px] rounded text-slate-400">低成本</span>
+<span class="px-1.5 py-0.5 bg-slate-800 text-[9px] rounded text-slate-400">高绿覆</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 方案 B -->
+<div class="option-card glass-card rounded-2xl overflow-hidden cursor-pointer relative group" onclick="selectOption(this)">
+<div class="flex">
+<div class="w-32 h-32 flex-shrink-0">
+<img class="w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-03-24/e982c75a96864bcc9d519fd0311f5d23.jpg"/>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-base font-bold text-white mb-1">方案 B: 乐龄康体</h3>
+<iconify-icon class="check-icon text-teal-400 text-xl opacity-0 transition-all duration-300 scale-50" icon="solar:check-circle-bold"></iconify-icon>
+</div>
+<p class="text-[11px] text-slate-500 line-clamp-2">侧重适老化改造，增加平整步道、扶手及智能健身器材。</p>
+</div>
+<div class="flex gap-1">
+<span class="px-1.5 py-0.5 bg-teal-500/10 text-[9px] rounded text-teal-400">适老优先</span>
+<span class="px-1.5 py-0.5 bg-slate-800 text-[9px] rounded text-slate-400">功能性</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 方案 C -->
+<div class="option-card glass-card rounded-2xl overflow-hidden cursor-pointer relative group" onclick="selectOption(this)">
+<div class="flex">
+<div class="w-32 h-32 flex-shrink-0">
+<img class="w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-03-24/f7d8c6b1a23145d8b851c23df7a6b8c2.jpg"/>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-base font-bold text-white mb-1">方案 C: 活力口袋</h3>
+<iconify-icon class="check-icon text-teal-400 text-xl opacity-0 transition-all duration-300 scale-50" icon="solar:check-circle-bold"></iconify-icon>
+</div>
+<p class="text-[11px] text-slate-500 line-clamp-2">打造全龄共享空间，包含小型滑梯、塑胶铺装与休憩座椅。</p>
+</div>
+<div class="flex gap-1">
+<span class="px-1.5 py-0.5 bg-blue-500/10 text-[9px] rounded text-blue-400">儿童友好</span>
+<span class="px-1.5 py-0.5 bg-slate-800 text-[9px] rounded text-slate-400">互动高</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 意见填写区 -->
+<section class="mb-10">
+<h2 class="text-base font-semibold text-slate-300 ml-1 mb-3">补充意见</h2>
+<textarea class="w-full h-24 glass-card bg-slate-900/40 border-slate-700/50 rounded-2xl p-4 text-sm focus:outline-none focus:border-teal-500/50 transition-colors placeholder:text-slate-600" placeholder="欢迎补充您的意见与建议..."></textarea>
+</section>
+<!-- 成功反馈提示 (默认隐藏) -->
+<div class="success-overlay bg-teal-500/10 border border-teal-500/20 p-4 rounded-2xl flex items-center gap-3 mb-6" id="successMessage">
+<div class="w-8 h-8 rounded-full bg-teal-500 flex items-center justify-center text-white">
+<iconify-icon class="text-xl" icon="solar:check-read-bold"></iconify-icon>
+</div>
+<div>
+<h4 class="text-sm font-bold text-teal-400">投票成功</h4>
+<p class="text-[10px] text-slate-400">感谢您的参与，结果将于3月31日公布。</p>
+</div>
+</div>
+</main>
+<!-- 底部提交按钮 -->
+<footer class="absolute bottom-0 w-full p-6 bg-gradient-to-t from-[#020617] via-[#020617] to-transparent">
+<button class="w-full py-4 bg-white text-slate-950 rounded-2xl font-bold text-sm tracking-widest flex items-center justify-center gap-2 active:scale-95 transition-all shadow-lg shadow-white/5" id="submitBtn" onclick="submitVote()">
+                提交投票
+                <iconify-icon class="text-lg" icon="solar:square-share-line-bold-duotone"></iconify-icon>
+</button>
+</footer>
+<!-- 底部安全条 -->
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-slate-800 rounded-full"></div>
+</div>
+<script>
+        let selectedElement = null;
+
+        function selectOption(el) {
+            // 移除之前的选中状态
+            if (selectedElement) {
+                selectedElement.classList.remove('selected');
+            }
+            // 添加新选中状态
+            el.classList.add('selected');
+            selectedElement = el;
+
+            // 轻微触感模拟
+            if (window.navigator.vibrate) {
+                window.navigator.vibrate(10);
+            }
+        }
+
+        function submitVote() {
+            if (!selectedElement) {
+                alert('请先选择一个方案');
+                return;
+            }
+
+            const btn = document.getElementById('submitBtn');
+            const success = document.getElementById('successMessage');
+            
+            // 按钮动效
+            btn.innerHTML = '<iconify-icon icon="solar:spinner-bold" class="animate-spin text-xl"></iconify-icon>';
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
+
+            setTimeout(() => {
+                btn.style.display = 'none';
+                success.style.display = 'flex';
+                // 滚动到底部以确保看到成功消息
+                document.querySelector('main').scrollTo({
+                    top: 1000,
+                    behavior: 'smooth'
+                });
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

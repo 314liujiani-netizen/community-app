@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>沉浸式方案预览 - 社区公共空间治理平台</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        body {
+            background-color: #020617;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: #E2E8F0;
+            overflow: hidden;
+        }
+        .app-container {
+            position: relative;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            background: #020617;
+        }
+        .app-container::-webkit-scrollbar {
+            display: none;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        }
+        .immersive-view {
+            position: relative;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+        }
+        .vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, transparent 40%, rgba(2, 6, 23, 0.8) 100%);
+            pointer-events: none;
+            z-index: 10;
+        }
+        .hotspot {
+            position: absolute;
+            z-index: 20;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+        }
+        .hotspot-dot {
+            width: 12px;
+            height: 12px;
+            background: #14b8a6;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #14b8a6, 0 0 30px #14b8a6;
+            animation: pulse 2s infinite;
+        }
+        .hotspot-label {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 10px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        .hotspot:hover .hotspot-label {
+            opacity: 1;
+            left: 24px;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.5; }
+            100% { transform: scale(0.9); opacity: 1; }
+        }
+        .nav-capsule {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 99px;
+            padding: 4px;
+        }
+        .nav-item {
+            padding: 8px 16px;
+            border-radius: 99px;
+            font-size: 11px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #94a3b8;
+        }
+        .nav-item.active {
+            background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+            color: white;
+            box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3), 0 0 8px rgba(14, 165, 233, 0.2);
+            font-weight: 600;
+        }
+        .bottom-shelf {
+            position: absolute;
+            bottom: 40px;
+            left: 20px;
+            right: 20px;
+            z-index: 30;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-black">
+<div class="app-container w-[375px] h-[812px] rounded-[48px] overflow-hidden border-[8px] border-slate-800 shadow-2xl relative">
+<!-- 沉浸式内容区 -->
+<div class="immersive-view">
+<!-- 背景大图 -->
+<img alt="沉浸式预览" class="h-full w-full object-cover transition-opacity duration-700" id="main-view" src="https://modao.cc/agent-py/media/generated_images/2026-03-24/dc8399e52504445585523fdef9079f57.jpg"/>
+<div class="vignette"></div>
+<!-- 热点标签 -->
+<div class="hotspot" style="top: 45%; left: 30%;">
+<div class="hotspot-dot"></div>
+<div class="hotspot-label">老人休憩区</div>
+</div>
+<div class="hotspot" style="top: 65%; left: 70%;">
+<div class="hotspot-dot" style="background: #3b82f6; box-shadow: 0 0 15px #3b82f6;"></div>
+<div class="hotspot-label">儿童活动区</div>
+</div>
+<div class="hotspot" style="top: 30%; left: 60%;">
+<div class="hotspot-dot" style="background: #a855f7; box-shadow: 0 0 15px #a855f7;"></div>
+<div class="hotspot-label">景观绿化区</div>
+</div>
+<div class="hotspot" style="top: 75%; left: 25%;">
+<div class="hotspot-dot" style="background: #f59e0b; box-shadow: 0 0 15px #f59e0b;"></div>
+<div class="hotspot-label">停车优化区</div>
+</div>
+</div>
+<!-- 顶部标题区 -->
+<header class="absolute top-0 w-full z-40 px-6 pt-12">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<h1 class="text-xl font-bold text-white tracking-tight">沉浸式方案预览</h1>
+<a class="w-8 h-8 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/10 active:scale-90 transition-transform" href="solution_view.html">
+<iconify-icon class="text-white text-lg" icon="solar:close-circle-bold-duotone"></iconify-icon>
+</a>
+</div>
+<p class="text-[10px] text-slate-400 font-light tracking-wide">从空间视角直观感受社区公共空间改造效果</p>
+</div>
+<!-- 方案切换 -->
+<div class="mt-6 flex justify-center">
+<div class="nav-capsule flex gap-1 items-center">
+<button class="nav-item" onclick="switchView('before', this)">改造前</button>
+<button class="nav-item active" onclick="switchView('planA', this)">方案 A</button>
+<button class="nav-item" onclick="switchView('planB', this)">方案 B</button>
+<button class="nav-item" onclick="switchView('planC', this)">方案 C</button>
+</div>
+</div>
+</header>
+<!-- 底部说明模块 -->
+<div class="bottom-shelf">
+<div class="glass-card rounded-[32px] p-6">
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<div>
+<h2 class="text-lg font-bold text-white" id="plan-title">方案 A：全龄社交公园</h2>
+<p class="text-[11px] text-slate-400 mt-1 leading-relaxed" id="plan-desc">通过 30% 绿地置换，增加智能交互设施与全龄段活动空间，实现绿色生态与智慧社区的完美融合。</p>
+</div>
+</div>
+<div class="flex items-center gap-3 mt-2">
+<a class="flex-1 h-12 rounded-2xl glass-card flex items-center justify-center border-white/5 text-[13px] font-medium text-slate-300" href="solution_view.html">
+                            返回方案列表
+                        </a>
+<button class="flex-1 h-12 bg-gradient-to-r from-teal-500 to-blue-600 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-teal-500/20 active:scale-95 transition-all" onclick="confirmSupport()">
+<span class="text-white font-bold text-[13px]">支持该方案</span>
+<iconify-icon class="text-lg text-white" icon="solar:heart-bold"></iconify-icon>
+</button>
+</div>
+</div>
+</div>
+<!-- 日期标识 -->
+<div class="mt-4 flex justify-center">
+<span class="text-[9px] text-slate-600 font-medium tracking-widest uppercase">Release: March 24, 2026 / Version 4.2</span>
+</div>
+</div>
+<!-- 底部操作杆 -->
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-slate-800/80 rounded-full z-50"></div>
+</div>
+<script>
+        const views = {
+            'before': {
+                img: '/agent-py/media/generated_images/2026-03-24/d88f7e6591fb4896b49c8cc5c8415d51.jpg',
+                title: '当前现状：荒废空地',
+                desc: '12、13号楼之间长期缺乏有效管理，设施陈旧，绿化杂乱。'
+            },
+            'planA': {
+                img: '/agent-py/media/generated_images/2026-03-24/dc8399e52504445585523fdef9079f57.jpg',
+                title: '方案 A：全龄社交公园',
+                desc: '通过 30% 绿地置换，增加智能交互设施与全龄段活动空间，实现绿色生态与智慧社区的完美融合。'
+            },
+            'planB': {
+                img: '/agent-py/media/generated_images/2026-03-24/acb45c4c432a4736b334124c2a441342.jpg',
+                title: '方案 B：活力竞速森林',
+                desc: '主打青年运动与儿童竞技，引入围网泵道与攀爬设施，大幅提升空间活力指数。'
+            },
+            'planC': {
+                img: '/agent-py/media/generated_images/2026-03-24/2987178044714909a349c23ea3194be4.jpg',
+                title: '方案 C：智慧补能中心',
+                desc: '优化停车动线，增加 20 个带充电桩的车位，并配备雨水花园降噪带。'
+            }
+        };
+
+        function switchView(id, el) {
+            // 更新按钮状态
+            document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+            el.classList.add('active');
+
+            // 更新图片
+            const mainView = document.getElementById('main-view');
+            mainView.style.opacity = '0.3';
+            
+            setTimeout(() => {
+                mainView.src = views[id].img;
+                mainView.style.opacity = '1';
+                
+                // 更新文字内容
+                document.getElementById('plan-title').innerText = views[id].title;
+                document.getElementById('plan-desc').innerText = views[id].desc;
+            }, 300);
+        }
+
+        function confirmSupport() {
+            alert('已记入您的支持意愿！您的反馈对 2026 社区治理至关重要。');
+        }
+    </script>
+</body>
+</html>
